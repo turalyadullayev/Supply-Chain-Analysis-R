@@ -1,258 +1,31 @@
-> library(readr)
-> df <- read_csv("C:/Users/Tural/Desktop/R project Supply/supply chain managment dataset.zip")
-Rows: 100 Columns: 24                                                            
-── Column specification ───────────────────────────────────────────────────────────
-Delimiter: ","
-chr  (9): Product type, SKU, Customer demographics, Shipping carriers, Supplier...
-dbl (15): Price, Availability, Number of products sold, Revenue generated, Stoc...
+Supply Chain & Logistics Analytics — verified R output
+Input: supply_chain_data.csv (100 SKU records, 24 columns)
+Execution: R via WebR, ggplot2 4.0.3; all five PNG plots generated.
 
-ℹ Use `spec()` to retrieve the full column specification for this data.
-ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
-> View(df)
-> #package activate
-> library(tidyverse)
-── Conflicts ───────────────────────────────────────────── tidyverse_conflicts() ──
-✖ dplyr::filter() masks stats::filter()
-✖ dplyr::lag()    masks stats::lag()
-ℹ Use the conflicted package to force all conflicts to become errors
-Warning message:
-package ‘tidyverse’ was built under R version 4.5.2 
+Rows: 100 | Columns: 24 | Missing values: 0
+Duplicate SKU: 0
+ Product type Total sales
+     skincare       20731
+     haircare       13611
+    cosmetics       11757
+ Product type Avg revenue Avg price cost difference
+    cosmetics    6212.356                 14.308317
+     haircare    5131.041                 -2.443715
+     skincare    6040.704                 -1.733828
+ Transportation modes Avg Shipping Cost Avg Revenue Usage Count
+                  Air          6.017839    5989.821          26
+                 Rail          5.469098    5892.515          28
+                 Road          5.542115    5493.629          29
+                  Sea          4.970294    5739.048          17
+ Supplier name Avg Defect Rates SKU count
+    Supplier 5         2.665408        18
+    Supplier 3         2.465786        15
+    Supplier 2         2.362750        22
+    Supplier 4         2.337397        18
+    Supplier 1         1.803630        27
+Mean defect rate: 2.2772% | minimum: 0.0186% | maximum: 4.9393%
+Lead times vs units sold (Pearson r, n=100): -0.04641872
+Lead times: mean 15.96, min 1, max 30
+Units sold: mean 460.99, min 8, max 996
 
-> #cehcking columns
-> colnames(df)
- [1] "Product type"            "SKU"                     "Price"                  
- [4] "Availability"            "Number of products sold" "Revenue generated"      
- [7] "Customer demographics"   "Stock levels"            "Lead times"             
-[10] "Order quantities"        "Shipping times"          "Shipping carriers"      
-[13] "Shipping costs"          "Supplier name"           "Location"               
-[16] "Lead time"               "Production volumes"      "Manufacturing lead time"
-[19] "Manufacturing costs"     "Inspection results"      "Defect rates"           
-[22] "Transportation modes"    "Routes"                  "Costs"                  
-> #checking structure
-> str(df)
-spc_tbl_ [100 × 24] (S3: spec_tbl_df/tbl_df/tbl/data.frame)
- $ Product type           : chr [1:100] "haircare" "skincare" "haircare" "skincare" ...
- $ SKU                    : chr [1:100] "SKU0" "SKU1" "SKU2" "SKU3" ...
- $ Price                  : num [1:100] 69.81 14.84 11.32 61.16 4.81 ...
- $ Availability           : num [1:100] 55 95 34 68 26 87 48 59 78 35 ...
- $ Number of products sold: num [1:100] 802 736 8 83 871 147 65 426 150 980 ...
- $ Revenue generated      : num [1:100] 8662 7461 9578 7767 2687 ...
- $ Customer demographics  : chr [1:100] "Non-binary" "Female" "Unknown" "Non-binary" ...
- $ Stock levels           : num [1:100] 58 53 1 23 5 90 11 93 5 14 ...
- $ Lead times             : num [1:100] 7 30 10 13 3 27 15 17 10 27 ...
- $ Order quantities       : num [1:100] 96 37 88 59 56 66 58 11 15 83 ...
- $ Shipping times         : num [1:100] 4 2 2 6 8 3 8 1 7 1 ...
- $ Shipping carriers      : chr [1:100] "Carrier B" "Carrier A" "Carrier B" "Carrier C" ...
- $ Shipping costs         : num [1:100] 2.96 9.72 8.05 1.73 3.89 ...
- $ Supplier name          : chr [1:100] "Supplier 3" "Supplier 3" "Supplier 1" "Supplier 5" ...
- $ Location               : chr [1:100] "Mumbai" "Mumbai" "Mumbai" "Kolkata" ...
- $ Lead time              : num [1:100] 29 23 12 24 5 10 14 22 13 29 ...
- $ Production volumes     : num [1:100] 215 517 971 937 414 104 314 564 769 963 ...
- $ Manufacturing lead time: num [1:100] 29 30 27 18 3 17 24 1 8 23 ...
- $ Manufacturing costs    : num [1:100] 46.3 33.6 30.7 35.6 92.1 ...
- $ Inspection results     : chr [1:100] "Pending" "Pending" "Pending" "Fail" ...
- $ Defect rates           : num [1:100] 0.226 4.854 4.581 4.747 3.146 ...
- $ Transportation modes   : chr [1:100] "Road" "Road" "Air" "Rail" ...
- $ Routes                 : chr [1:100] "Route B" "Route B" "Route C" "Route A" ...
- $ Costs                  : num [1:100] 188 503 142 255 923 ...
- - attr(*, "spec")=
-  .. cols(
-  ..   `Product type` = col_character(),
-  ..   SKU = col_character(),
-  ..   Price = col_double(),
-  ..   Availability = col_double(),
-  ..   `Number of products sold` = col_double(),
-  ..   `Revenue generated` = col_double(),
-  ..   `Customer demographics` = col_character(),
-  ..   `Stock levels` = col_double(),
-  ..   `Lead times` = col_double(),
-  ..   `Order quantities` = col_double(),
-  ..   `Shipping times` = col_double(),
-  ..   `Shipping carriers` = col_character(),
-  ..   `Shipping costs` = col_double(),
-  ..   `Supplier name` = col_character(),
-  ..   Location = col_character(),
-  ..   `Lead time` = col_double(),
-  ..   `Production volumes` = col_double(),
-  ..   `Manufacturing lead time` = col_double(),
-  ..   `Manufacturing costs` = col_double(),
-  ..   `Inspection results` = col_character(),
-  ..   `Defect rates` = col_double(),
-  ..   `Transportation modes` = col_character(),
-  ..   Routes = col_character(),
-  ..   Costs = col_double()
-  .. )
- - attr(*, "problems")=<externalptr> 
-> summary(df)  #statistical check
- Product type           SKU                Price        Availability   
- Length:100         Length:100         Min.   : 1.70   Min.   :  1.00  
- Class :character   Class :character   1st Qu.:19.60   1st Qu.: 22.75  
- Mode  :character   Mode  :character   Median :51.24   Median : 43.50  
-                                       Mean   :49.46   Mean   : 48.40  
-                                       3rd Qu.:77.20   3rd Qu.: 75.00  
-                                       Max.   :99.17   Max.   :100.00  
- Number of products sold Revenue generated Customer demographics  Stock levels   
- Min.   :  8.0           Min.   :1062      Length:100            Min.   :  0.00  
- 1st Qu.:184.2           1st Qu.:2813      Class :character      1st Qu.: 16.75  
- Median :392.5           Median :6006      Mode  :character      Median : 47.50  
- Mean   :461.0           Mean   :5776                            Mean   : 47.77  
- 3rd Qu.:704.2           3rd Qu.:8254                            3rd Qu.: 73.00  
- Max.   :996.0           Max.   :9866                            Max.   :100.00  
-   Lead times    Order quantities Shipping times  Shipping carriers 
- Min.   : 1.00   Min.   : 1.00    Min.   : 1.00   Length:100        
- 1st Qu.: 8.00   1st Qu.:26.00    1st Qu.: 3.75   Class :character  
- Median :17.00   Median :52.00    Median : 6.00   Mode  :character  
- Mean   :15.96   Mean   :49.22    Mean   : 5.75                     
- 3rd Qu.:24.00   3rd Qu.:71.25    3rd Qu.: 8.00                     
- Max.   :30.00   Max.   :96.00    Max.   :10.00                     
- Shipping costs  Supplier name        Location           Lead time    
- Min.   :1.013   Length:100         Length:100         Min.   : 1.00  
- 1st Qu.:3.540   Class :character   Class :character   1st Qu.:10.00  
- Median :5.321   Mode  :character   Mode  :character   Median :18.00  
- Mean   :5.548                                         Mean   :17.08  
- 3rd Qu.:7.602                                         3rd Qu.:25.00  
- Max.   :9.930                                         Max.   :30.00  
- Production volumes Manufacturing lead time Manufacturing costs Inspection results
- Min.   :104.0      Min.   : 1.00           Min.   : 1.085      Length:100        
- 1st Qu.:352.0      1st Qu.: 7.00           1st Qu.:22.983      Class :character  
- Median :568.5      Median :14.00           Median :45.906      Mode  :character  
- Mean   :567.8      Mean   :14.77           Mean   :47.267                        
- 3rd Qu.:797.0      3rd Qu.:23.00           3rd Qu.:68.621                        
- Max.   :985.0      Max.   :30.00           Max.   :99.466                        
-  Defect rates     Transportation modes    Routes              Costs      
- Min.   :0.01861   Length:100           Length:100         Min.   :103.9  
- 1st Qu.:1.00965   Class :character     Class :character   1st Qu.:318.8  
- Median :2.14186   Mode  :character     Mode  :character   Median :520.4  
- Mean   :2.27716                                           Mean   :529.2  
- 3rd Qu.:3.56400                                           3rd Qu.:763.1  
- Max.   :4.93926                                           Max.   :997.4  
-> #transform categorical some columns to factor
-> df$`Product type` <- as.factor(df$`Product type`)
-> df$`Supplier name` <- as.factor(df$`Supplier name`)
-> df$`Inspection results` <- as.factor(df$`Inspection results`)
-> #check NA quantity
-> sum(is.na(df))
-[1] 0
-> #create profit column
-> df <- 
-+   df %>%
-+   mutate(Profit = df$Price - df$`Manufacturing costs`)
-> #calculate total sales by product type and rank them
-> df %>%
-+   group_by(`Product type`) %>%
-+   summarise(`Total sales` = sum(`Number of products sold`)) %>%
-+   arrange(desc(`Total sales`))
-# A tibble: 3 × 2
-  `Product type` `Total sales`
-  <fct>                  <dbl>
-1 skincare               20731
-2 haircare               13611
-3 cosmetics              11757
-> #compare profit and revenue
-> df %>% 
-+   group_by(`Product type`) %>%
-+   summarise(
-+     `Avg revenue` = mean(`Revenue generated`),
-+     `Avg profit` = mean(Profit)
-+   )
-# A tibble: 3 × 3
-  `Product type` `Avg revenue` `Avg profit`
-  <fct>                  <dbl>        <dbl>
-1 cosmetics              6212.        14.3 
-2 haircare               5131.        -2.44
-3 skincare               6041.        -1.73
-> #general average defect percentage
-> mean(df$`Defect rates`)
-[1] 2.277158
->    #sales summary visualization
-> 
-> #create sales summary table
-> sales_summary <- df %>% 
-+   group_by(`Product type`) %>%
-+   summarise(`Total sales` = sum(`Number of products sold`))
-> #visualization
-> ggplot(sales_summary, aes(x = `Product type`, y = `Total sales`, fill = `Product type`)) +
-+   geom_col() +
-+   theme_minimal() +
-+   labs(title = "Kateqoriyalara göre toplam satıs hecmi", x = "Mehsul tipi", y = "Satis sayi")
-> #profit distribution with boxplot
-> ggplot(df, aes(x = `Product type`, y = Profit, fill = `Product type`)) +
-+   geom_boxplot() +
-+   geom_hline(yintercept = 0, linetype = "dashed", color = "red") + 
-+   theme_light() + 
-+   labs(title = "Menfeet marjasinin paylanmasi", subtitle = "Qirmizi xettin alti zerer demekdir", x = "Mehsul tipi", y = "Menfeet")
-> #grouping logistics costs by transportation mode
-> logistics_analysis <- df %>%
-+   group_by(`Transportation modes`) %>%
-+   summarise(
-+     `Avg Shipping Cost` = mean(`Shipping costs`),
-+     `Avg Revenue` = mean(`Revenue generated`),
-+     `Usage Count` = n()
-+   )
-> print(logistics_analysis)
-# A tibble: 4 × 4
-  `Transportation modes` `Avg Shipping Cost` `Avg Revenue` `Usage Count`
-  <chr>                                <dbl>         <dbl>         <int>
-1 Air                                   6.02         5990.            26
-2 Rail                                  5.47         5893.            28
-3 Road                                  5.54         5494.            29
-4 Sea                                   4.97         5739.            17
-> #visualizing average shipping costs by transportation mode
-> ggplot(logistics_analysis, aes(x = `Transportation modes`, y = `Avg Shipping Cost`, fill = `Transportation modes`)) +
-+   geom_col() +
-+   theme_minimal() +
-+   labs(title = "Neqliyyat novlerine gore orta dasima xerci",
-+        x = "Neqliyyat novu", y = "Orta xerc")
-> #supplier quality metrics
-> supplier_anaylsis <- df %>%
-+   group_by(`Supplier name`) %>%
-+   summarise(
-+     `Avg Defect Rates` = mean(`Defect rates`, na.rm = TRUE),
-+     `Product quantity` = n()
-+   ) %>%
-+   arrange(desc(`Avg Defect Rates`))
-> print(supplier_anaylsis)
-# A tibble: 5 × 3
-  `Supplier name` `Avg Defect Rates` `Product quantity`
-  <fct>                        <dbl>              <int>
-1 Supplier 5                    2.67                 18
-2 Supplier 3                    2.47                 15
-3 Supplier 2                    2.36                 22
-4 Supplier 4                    2.34                 18
-5 Supplier 1                    1.80                 27
-> #visualizing supplier's defect rates
-> 
-> #firstly calculate average defect rate
-> 
-> avg_defect <- mean(df$`Defect rates`, na.rm = TRUE)
-> #then visualize
-> 
-> ggplot(supplier_anaylsis, aes(x = reorder(`Supplier name`, - `Avg Defect Rates`), y = `Avg Defect Rates`, fill = `Supplier name`)) + 
-+   geom_col() +
-+   geom_hline(yintercept = avg_defect, linetype = "dotted", color = "black", size = 1) +
-+   theme_minimal() +
-+   labs(
-+     title = "Techizatcilara gore orta defekt faizi",
-+     subtitle = paste("Noqteli xett umumi orta defekti gosterir:", round(avg_defect,2), "%"),
-+     x = "Techizatci adi",
-+     y = "Orta defekt (%)",
-+     fill = "Techizatcilar"
-+   )
-Warning message:
-Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
-ℹ Please use `linewidth` instead.
-This warning is displayed once every 8 hours.
-Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-generated. 
-
-> #visualize correlation between Lead Time and Sales (Scatter Plot)
-> ggplot(df, aes(x = `Lead times`, y = `Number of products sold`, color = `Product type`)) +
-+   geom_point(size = 3, alpha = 0.6) +
-+   geom_smooth(method = "lm", color = "black", se = FALSE) + 
-+   theme_minimal() +
-+   labs(
-+     title = "Sifaris muddeti (Lead times) ve Satis hecmi", 
-+     x = "Catdirilma muddeti (Gun)",
-+     y = "Satilan mehsul sayi"
-+   )
-`geom_smooth()` using formula = 'y ~ x'
+Interpretation: the price–manufacturing cost difference is an unweighted SKU average, not net profit. Currency is unspecified. Lead times and Lead time are distinct variables; the reported r uses Lead times, as in the scatter plot. The association is very weak and does not imply causation.
